@@ -6,6 +6,7 @@ import {
   CALENDAR_START_MONTH,
   CELEBRATION_DAY,
   CELEBRATION_MONTH,
+  FORCE_ALL_UNLOCKED,
   formatFrenchDate,
 } from "../utils/calendar";
 
@@ -36,6 +37,7 @@ const currentYear = new Date().getFullYear();
     data-start-day={CALENDAR_START_DAY}
     data-celebration-month={CELEBRATION_MONTH}
     data-celebration-day={CELEBRATION_DAY}
+    data-force-all-unlocked={String(FORCE_ALL_UNLOCKED)}
   >
     <a class="nav-back" href="/" data-preserve-debug>← Retour aux choix</a>
 
@@ -143,6 +145,7 @@ const currentYear = new Date().getFullYear();
       const startDay = Number(root?.dataset.startDay ?? 19);
       const celebrationMonth = Number(root?.dataset.celebrationMonth ?? 11);
       const celebrationDay = Number(root?.dataset.celebrationDay ?? 12);
+      const forceAllUnlocked = root?.dataset.forceAllUnlocked === "true";
       const search = new URLSearchParams(window.location.search);
       const debug = search.get("debugDate");
 
@@ -197,7 +200,9 @@ const currentYear = new Date().getFullYear();
         new Date(seasonYear, startMonth, startDay + day - 1);
 
       let openDay = 0;
-      if (now < start) {
+      if (forceAllUnlocked) {
+        openDay = totalDays;
+      } else if (now < start) {
         openDay = 0;
       } else if (now > end) {
         openDay = totalDays;
@@ -408,7 +413,7 @@ const currentYear = new Date().getFullYear();
         images.forEach((src, idx) => {
           const img = document.createElement("img");
           img.decoding = "async";
-          img.dataset.src = `${src}${src.includes("?") ? "&" : "?"}v=4`;
+          img.dataset.src = `${src}${src.includes("?") ? "&" : "?"}v=5`;
           img.alt = `Page ${idx + 1}`;
           const media = document.createElement("div");
           media.className = "instruction-media is-loading";

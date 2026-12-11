@@ -42,7 +42,7 @@ const deploymentDate = new Intl.DateTimeFormat("fr-FR", {
     </footer>
     <script is:inline>
       if ("serviceWorker" in navigator) {
-        const reloadKey = "advent-sw-v4-reloaded";
+        const reloadKey = "advent-sw-v5-reloaded";
         navigator.serviceWorker.addEventListener("controllerchange", () => {
           if (sessionStorage.getItem(reloadKey)) return;
           sessionStorage.setItem(reloadKey, "1");
@@ -50,7 +50,7 @@ const deploymentDate = new Intl.DateTimeFormat("fr-FR", {
         });
         window.addEventListener("load", () => {
           navigator.serviceWorker
-            .register("/sw.js?v=4", { updateViaCache: "none" })
+            .register("/sw.js?v=5", { updateViaCache: "none" })
             .then((registration) => registration.update())
             .catch(() => {
               // The calendar remains usable online if offline support is unavailable.

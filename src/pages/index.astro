@@ -6,6 +6,7 @@ import {
   CALENDAR_START_MONTH,
   CELEBRATION_DAY,
   CELEBRATION_MONTH,
+  FORCE_ALL_UNLOCKED,
 } from "../utils/calendar";
 
 const visibleMembers = MEMBERS.filter((member) => member.id !== "pierrick");
@@ -37,6 +38,7 @@ const visibleMembers = MEMBERS.filter((member) => member.id !== "pierrick");
     data-start-day={CALENDAR_START_DAY}
     data-celebration-month={CELEBRATION_MONTH}
     data-celebration-day={CELEBRATION_DAY}
+    data-force-all-unlocked={String(FORCE_ALL_UNLOCKED)}
   >
     <h2 class="countdown" data-countdown>Noël approche à grand pas !</h2>
     <p class="sub-countdown" data-next-countdown>
@@ -106,6 +108,7 @@ const visibleMembers = MEMBERS.filter((member) => member.id !== "pierrick");
     const startDay = Number(hero?.dataset.startDay ?? 19);
     const celebrationMonth = Number(hero?.dataset.celebrationMonth ?? 11);
     const celebrationDay = Number(hero?.dataset.celebrationDay ?? 12);
+    const forceAllUnlocked = hero?.dataset.forceAllUnlocked === "true";
     const start = new Date(seasonYear, startMonth, startDay);
     const end = new Date(
       seasonYear,
@@ -161,7 +164,9 @@ const visibleMembers = MEMBERS.filter((member) => member.id !== "pierrick");
     if (nextCountdownNode) {
       const now = new Date(getNowMs());
       let openDay = 0;
-      if (now < start) {
+      if (forceAllUnlocked) {
+        openDay = totalDays;
+      } else if (now < start) {
         openDay = 0;
       } else if (now > end) {
         openDay = totalDays;

@@ -1,4 +1,4 @@
-const CACHE_NAME = "pokefamily-advent-2026-v4";
+const CACHE_NAME = "pokefamily-advent-2026-v5";
 const APP_SHELL = [
   "/",
   "/diego/",
@@ -49,6 +49,19 @@ const networkFirst = async (request) => {
   }
 };
 
+const instructionNetworkFirst = async (request) => {
+  const cache = await caches.open(CACHE_NAME);
+  try {
+    const response = await fetch(request, { cache: "no-store" });
+    if (response.ok) {
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch {
+    return (await cache.match(request)) || Response.error();
+  }
+};
+
 const dailyNetworkFirst = async (request) => {
   const url = new URL(request.url);
   const cacheKey = new Request(`${url.origin}${url.pathname}`);
@@ -88,8 +101,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  if (url.pathname.startsWith("/instructions/")) {
+    event.respondWith(instructionNetworkFirst(request));
+    return;
+  }
+
   if (
-    url.pathname.startsWith("/instructions/") ||
     url.pathname.startsWith("/_astro/") ||
     url.pathname.startsWith("/icons/")
   ) {

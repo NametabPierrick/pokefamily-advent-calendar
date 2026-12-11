@@ -26,6 +26,6 @@ export const GET: APIRoute<DailyInstructions> = ({ props }) =>
   new Response(JSON.stringify({ images: imagePathsForRanges(props.ranges) }), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cache-Control": "no-store, max-age=0",
     },
   });

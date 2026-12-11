@@ -4,6 +4,7 @@ export const CALENDAR_START_MONTH = 10;
 export const CALENDAR_START_DAY = 19;
 export const CELEBRATION_MONTH = 11;
 export const CELEBRATION_DAY = 12;
+export const FORCE_ALL_UNLOCKED = true;
 
 export type DayRange = {
   day: number;
